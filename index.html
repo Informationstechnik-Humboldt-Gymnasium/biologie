@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entstehung einer Allergie – Pollen und Tierhaare</title>
+<style>
+  :root{
+    --paper:#f3efe6;
+    --sheet:#fffdf7;
+    --ink:#241f1a;
+    --ink-soft:#56504705;
+    --muted:#6d665b;
+    --rule:#cfc7b7;
+    --rule-soft:#e2dbcc;
+
+    --pollen:#c9962f;
+    --pollen-dk:#8a6210;
+    --anti:#2c6b7a;
+    --mast:#7a4a6b;
+    --hist:#b0493b;
+    --plasma:#5d7a3f;
+    --grey:#8d8577;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:16px;
+    overflow:hidden;
+  }
+  .serif{font-family:Georgia,"Iowan Old Style","Times New Roman",serif}
+
+  .deckframe{height:100dvh;display:flex;flex-direction:column}
+
+  /* ---------- Kopfzeile ---------- */
+  header.topline{
+    flex:0 0 auto;
+    display:flex;align-items:baseline;gap:18px;
+    padding:16px 46px 10px;
+    border-bottom:1px solid var(--rule);
+  }
+  .runhead{
+    font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  }
+  .runhead b{color:var(--ink);font-weight:700}
+  .counter{
+    margin-left:auto;font-family:Georgia,serif;font-size:13px;color:var(--muted);
+    letter-spacing:.06em;
+  }
+  .counter b{color:var(--ink)}
+  .ticks{display:flex;gap:5px;margin-left:16px}
+  .tick{
+    width:16px;height:4px;background:var(--rule-soft);cursor:pointer;
+    border:0;padding:0;transition:background .25s;
+  }
+  .tick:hover{background:var(--grey)}
+  .tick.done{background:var(--grey)}
+  .tick.on{background:var(--ink)}
+
+  main{position:relative;flex:1 1 auto;overflow:hidden}
+
+  section.slide{
+    position:absolute;inset:0;
+    padding:28px 46px 78px;
+    display:grid;grid-template-rows:auto 1fr;gap:20px;
+    opacity:0;visibility:hidden;
+    transition:opacity .34s ease,visibility .34s;
+    overflow:auto;
+  }
+  section.slide.active{opacity:1;visibility:visible}
+
+  /* ---------- Überschriften ---------- */
+  .chapter{display:flex;align-items:baseline;gap:12px;margin-bottom:9px}
+  .chapter .no{
+    font-family:Georgia,serif;font-size:13px;color:var(--hist);
+    border:1px solid var(--rule);padding:2px 8px;letter-spacing:.04em;
+  }
+  .chapter .label{
+    font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  }
+  h1{
+    font-family:Georgia,"Iowan Old Style",serif;font-weight:400;
+    font-size:clamp(30px,4.6vw,58px);line-height:1.08;margin:0;letter-spacing:-.01em;
+  }
+  h2{
+    font-family:Georgia,"Iowan Old Style",serif;font-weight:400;
+    font-size:clamp(23px,3vw,40px);line-height:1.14;margin:0;letter-spacing:-.005em;
+  }
+  h2 em{font-style:italic;color:var(--hist)}
+  .lead{
+    color:var(--muted);font-size:clamp(14px,1.3vw,17.5px);line-height:1.6;
+    max-width:62ch;margin:12px 0 0;
+  }
+
+  .layout{
+    display:grid;grid-template-columns:1.22fr .78fr;gap:28px;min-height:0;
+    align-items:center;align-content:center;
+    align-items:safe center;align-content:safe center;
+  }
+  .layout.single{grid-template-columns:1fr}
+
+  /* ---------- Abbildung ---------- */
+  figure.fig{margin:0;display:flex;flex-direction:column;gap:9px;min-width:0}
+  .plate{
+    border:1px solid var(--rule);
+    background:
+      linear-gradient(rgba(44,107,122,.07) 1px,transparent 1px) 0 0/24px 24px,
+      linear-gradient(90deg,rgba(44,107,122,.07) 1px,transparent 1px) 0 0/24px 24px,
+      var(--sheet);
+    padding:14px 16px;
+  }
+  .plate svg{display:block;width:100%;height:auto;max-height:50dvh}
+  figcaption{
+    font-size:12.5px;color:var(--muted);line-height:1.5;
+    padding-left:10px;border-left:2px solid var(--rule);
+  }
+  figcaption b{color:var(--ink);font-weight:600;font-family:Georgia,serif}
+
+  /* ---------- Textspalte ---------- */
+  ol.notes{list-style:none;margin:0;padding:0;counter-reset:n}
+  ol.notes li{
+    counter-increment:n;
+    position:relative;
+    padding:0 0 15px 38px;
+    margin-bottom:15px;
+    border-bottom:1px solid var(--rule-soft);
+    font-size:clamp(13.5px,1.2vw,16px);line-height:1.6;
+    opacity:0;
+  }
+  ol.notes li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+  ol.notes li::before{
+    content:counter(n,decimal-leading-zero);
+    position:absolute;left:0;top:2px;
+    font-family:Georgia,serif;font-size:12.5px;color:var(--muted);
+    border-bottom:1px solid var(--rule);padding-bottom:1px;
+  }
+  .active ol.notes li{animation:reveal .5s ease forwards}
+  .active ol.notes li:nth-child(1){animation-delay:.18s}
+  .active ol.notes li:nth-child(2){animation-delay:.36s}
+  .active ol.notes li:nth-child(3){animation-delay:.54s}
+  .active ol.notes li:nth-child(4){animation-delay:.72s}
+  .active ol.notes li:nth-child(5){animation-delay:.90s}
+  @keyframes reveal{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+
+  .t-pollen{color:var(--pollen-dk);font-weight:600}
+  .t-anti{color:var(--anti);font-weight:600}
+  .t-mast{color:var(--mast);font-weight:600}
+  .t-hist{color:var(--hist);font-weight:600}
+  .t-plasma{color:var(--plasma);font-weight:600}
+  .sc{font-variant:small-caps;letter-spacing:.04em}
+
+  .legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12px;color:var(--muted);margin-top:18px;padding-top:13px;border-top:1px solid var(--rule-soft)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .legend i{width:11px;height:11px;display:inline-block;border:1px solid rgba(0,0,0,.18)}
+
+  /* ---------- Titelblatt ---------- */
+  .titlepage{display:flex;flex-direction:column;justify-content:center;height:100%;max-width:1000px;margin:0 auto}
+  .titlepage .rule{height:2px;background:var(--ink);width:72px;margin-bottom:22px}
+  .titlepage .meta{
+    margin-top:26px;padding-top:16px;border-top:1px solid var(--rule);
+    display:flex;flex-wrap:wrap;gap:10px 26px;font-size:12.5px;color:var(--muted);
+  }
+  .titlepage .meta span{font-variant:small-caps;letter-spacing:.06em}
+  .titlepage .meta b{font-variant:normal;color:var(--ink);font-weight:600}
+
+  /* ---------- Übersicht ---------- */
+  .chain{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--rule);background:var(--sheet)}
+  .chain .cell{padding:16px 16px 18px;border-right:1px solid var(--rule);opacity:0}
+  .chain .cell:last-child{border-right:0}
+  .active .chain .cell{animation:reveal .55s ease forwards}
+  .active .chain .cell:nth-child(1){animation-delay:.15s}
+  .active .chain .cell:nth-child(2){animation-delay:.35s}
+  .active .chain .cell:nth-child(3){animation-delay:.55s}
+  .active .chain .cell:nth-child(4){animation-delay:.75s}
+  .active .chain .cell:nth-child(5){animation-delay:.95s}
+  .chain .cell .n{font-family:Georgia,serif;font-size:12px;color:var(--muted)}
+  .chain .cell h3{font-family:Georgia,serif;font-weight:400;font-size:17px;margin:6px 0 8px}
+  .chain .cell p{margin:0;font-size:12.8px;line-height:1.55;color:var(--muted)}
+
+  .triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .triptych figure.fig .plate{padding:10px 12px}
+  .triptych h3{font-family:Georgia,serif;font-weight:400;font-size:18px;margin:0 0 6px}
+  .triptych p{margin:0;font-size:13px;line-height:1.55;color:var(--muted)}
+
+  /* ---------- Fußzeile ---------- */
+  nav.footline{
+    position:absolute;left:0;right:0;bottom:0;
+    display:flex;align-items:center;gap:10px;
+    padding:12px 46px 16px;
+    background:linear-gradient(to top,var(--paper) 62%,rgba(243,239,230,0));
+  }
+  button.step{
+    font:inherit;font-size:13.5px;
+    background:transparent;border:1px solid var(--rule);color:var(--ink);
+    padding:8px 18px;cursor:pointer;transition:background .2s,border-color .2s;
+  }
+  button.step:hover:not(:disabled){background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+  button.step:disabled{opacity:.35;cursor:default}
+  button.step.lead{border-color:var(--ink)}
+  .keys{margin-left:auto;font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+  kbd{font:inherit;font-size:11px;border:1px solid var(--rule);padding:1px 6px;background:var(--sheet)}
+
+  /* ---------- SVG: Text & Grundformen ---------- */
+  .lbl{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13px;fill:var(--ink)}
+  .lbl.sm{font-size:11.5px;fill:var(--muted)}
+  .lbl.hd{font-family:Georgia,serif;font-size:16px;fill:var(--ink)}
+
+  /* ---------- Animationen ----------
+     .anim animiert ausschliesslich opacity: eine CSS-transform wuerde das
+     transform-Attribut der SVG-Gruppen ueberschreiben und sie in den
+     Koordinatenursprung springen lassen. Bewegungen laufen deshalb ueber die
+     Einzel-Eigenschaften translate/scale, die mit dem Attribut kombiniert werden. */
+  .anim{opacity:0}
+  .active .anim{animation:appear .55s ease forwards}
+  @keyframes appear{from{opacity:0}to{opacity:1}}
+  .d1{animation-delay:.12s}.d2{animation-delay:.30s}.d3{animation-delay:.48s}
+  .d4{animation-delay:.66s}.d5{animation-delay:.84s}.d6{animation-delay:1.02s}
+  .d7{animation-delay:1.20s}.d8{animation-delay:1.38s}
+
+  svg .fly,svg .pulse,svg .burst,svg .grow,svg .squeeze,svg .widen,svg .drift{
+    transform-box:fill-box;transform-origin:center;
+  }
+
+  .active .fly{animation:fly 2.4s cubic-bezier(.33,0,.5,1) forwards}
+  @keyframes fly{
+    0%{opacity:0;translate:-210px -24px;rotate:-60deg}
+    18%{opacity:1}
+    100%{opacity:1;translate:0 0;rotate:40deg}
+  }
+  .active .drift{animation:drift 3.4s ease-in-out .2s infinite alternate}
+  @keyframes drift{from{translate:0 -5px}to{translate:0 5px}}
+
+  .active .dock{animation:dock 1.3s cubic-bezier(.22,1,.36,1) forwards}
+  @keyframes dock{
+    0%{opacity:0;translate:var(--fx,-70px) var(--fy,-50px);scale:.55}
+    100%{opacity:1;translate:0 0;scale:1}
+  }
+  .active .drop{animation:drop 1.15s cubic-bezier(.3,1.25,.6,1) forwards}
+  @keyframes drop{
+    0%{opacity:0;translate:0 -115px;scale:.7}
+    55%{opacity:1}
+    100%{opacity:1;translate:0 0;scale:1}
+  }
+  .active .burst{animation:burst 1.5s cubic-bezier(.25,.9,.4,1) forwards}
+  @keyframes burst{
+    0%{opacity:0;translate:0 0;scale:.3}
+    22%{opacity:1}
+    100%{opacity:.92;translate:var(--bx) var(--by);scale:1}
+  }
+  .active .pulse{animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{scale:1}50%{scale:1.06}}
+  .active .grow{animation:grow 1.2s cubic-bezier(.22,1,.36,1) .35s forwards}
+  @keyframes grow{from{opacity:0;scale:.2 1}to{opacity:1;scale:1 1}}
+  .active .dash{stroke-dasharray:7 7;animation:dash 1.2s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-14}}
+  .active .anim.dash{animation:appear .55s ease forwards,dash 1.2s linear infinite}
+  .active .anim.grow{animation:appear .55s ease forwards,grow 1.2s cubic-bezier(.22,1,.36,1) .35s forwards}
+  .active .squeeze{animation:squeeze 2.8s ease-in-out .5s infinite alternate}
+  @keyframes squeeze{from{scale:1 1}to{scale:1 .42}}
+  .active .widen{animation:widen 2.8s ease-in-out .5s infinite alternate}
+  @keyframes widen{from{scale:1 1}to{scale:1 1.5}}
+
+  @media (max-width:980px){
+    header.topline,section.slide,nav.footline{padding-left:20px;padding-right:20px}
+    header.topline{gap:10px}
+    .runhead{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .counter{font-size:11.5px;white-space:nowrap}
+    .ticks{display:none}
+    section.slide{padding-bottom:96px}
+    h2{font-size:clamp(20px,5.4vw,30px)}
+    .layout{grid-template-columns:1fr;gap:18px;align-items:start;align-content:start}
+    .chain{grid-template-columns:1fr;}
+    .chain .cell{border-right:0;border-bottom:1px solid var(--rule)}
+    .triptych{grid-template-columns:1fr}
+    .plate svg{max-height:32dvh}
+    .keys{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important}
+    .anim,ol.notes li,.chain .cell{opacity:1 !important}
+    .dock,.drop,.burst,.fly{translate:0 0 !important;scale:1 !important;rotate:0 !important}
+  }
+</style>
+</head>
+<body>
+<div class="deckframe">
+
+  <header class="topline">
+    <div class="runhead"><b>Biologie</b> &nbsp;·&nbsp; Immunsystem &nbsp;·&nbsp; Allergie</div>
+    <div class="counter"><b id="cnum">01</b> / 09</div>
+    <div class="ticks" id="ticks"></div>
+  </header>
+
+  <main id="deck">
+
+    <!-- ===================== 01 Titelblatt ===================== -->
+    <section class="slide active">
+      <div></div>
+      <div class="titlepage">
+        <div class="rule"></div>
+        <div class="chapter"><span class="label">Schematische Darstellung</span></div>
+        <h1>Die Entstehung einer<br>Pollen- oder Tierhaarallergie</h1>
+        <p class="lead">Vom ersten, unbemerkten Kontakt mit dem Allergen über die Sensibilisierung
+        der Mastzellen bis zur Ausschüttung des Histamins und den typischen Beschwerden.</p>
+
+        <svg viewBox="0 0 900 118" style="margin-top:30px;max-height:120px">
+          <line class="anim d1 grow" x1="34" y1="59" x2="866" y2="59" stroke="#cfc7b7" stroke-width="1.5"/>
+          <g class="anim d2">
+            <circle cx="60" cy="59" r="15" fill="#c9962f"/>
+            <g stroke="#8a6210" stroke-width="2" stroke-linecap="round">
+              <path d="M60 44v-8M60 74v8M45 59h-8M75 59h8M49 48l-6-6M71 70l6 6M71 48l6-6M49 70l-6 6"/>
+            </g>
+            <text class="lbl sm" x="60" y="104" text-anchor="middle">Antigen</text>
+          </g>
+          <g class="anim d3">
+            <ellipse cx="270" cy="59" rx="26" ry="22" fill="none" stroke="#5d7a3f" stroke-width="2"/>
+            <circle cx="262" cy="55" r="9" fill="#5d7a3f" opacity=".35"/>
+            <text class="lbl sm" x="270" y="104" text-anchor="middle">Plasmazelle</text>
+          </g>
+          <g class="anim d4" transform="translate(470,70)">
+            <path d="M0 0v-22M0-22l-15 16M0-22l15 16" fill="none" stroke="#2c6b7a" stroke-width="5" stroke-linecap="round"/>
+            <text class="lbl sm" x="0" y="34" text-anchor="middle">Antikörper</text>
+          </g>
+          <g class="anim d5">
+            <circle cx="670" cy="59" r="25" fill="none" stroke="#7a4a6b" stroke-width="2"/>
+            <circle cx="662" cy="52" r="5" fill="#b0493b" opacity=".55"/>
+            <circle cx="678" cy="63" r="6" fill="#b0493b" opacity=".55"/>
+            <circle cx="663" cy="68" r="4" fill="#b0493b" opacity=".55"/>
+            <text class="lbl sm" x="670" y="104" text-anchor="middle">Mastzelle</text>
+          </g>
+          <g class="anim d6">
+            <circle cx="848" cy="52" r="5" fill="#b0493b"/>
+            <circle cx="860" cy="64" r="4" fill="#b0493b"/>
+            <circle cx="836" cy="66" r="4" fill="#b0493b"/>
+            <text class="lbl sm" x="848" y="104" text-anchor="middle">Histamin</text>
+          </g>
+        </svg>
+
+        <div class="meta">
+          <span>Teil 1 — <b>Erstkontakt</b></span>
+          <span>Teil 2 — <b>Immunisierung</b></span>
+          <span>Teil 3 — <b>Sensibilisierung</b></span>
+          <span>Teil 4 — <b>Schlüssel-Schloss-Prinzip</b></span>
+          <span>Teil 5 — <b>Histamin und Symptome</b></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 02 Erstkontakt ===================== -->
+    <section class="slide">
+      <div>
+        <div class="chapter"><span class="no">I</span><span class="label">Erstkontakt</span></div>
+        <h2>Allergene gelangen <em>in den Körper</em></h2>
+      </div>
+      <div class="layout">
+        <figure class="fig">
+          <div class="plate">
+            <svg viewBox="0 0 760 390" role="img" aria-label="Pollen und Tierhaare gelangen mit der Atemluft an die Schleimhaut">
+              <!-- Blüte -->
+              <g class="anim d1">
+                <path d="M72 312v-74" stroke="#5d7a3f" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                <path d="M72 272c-18-3-27-15-27-15s15-6 27 5" fill="none" stroke="#5d7a3f" stroke-width="2.5"/>
+                <g transform="translate(72,222)">
+                  <g fill="none" stroke="#c9962f" stroke-width="2.5">
+                    <ellipse cx="0" cy="-19" rx="9" ry="16"/><ellipse cx="0" cy="19" rx="9" ry="16"/>
+                    <ellipse cx="-19" cy="0" rx="16" ry="9"/><ellipse cx="19" cy="0" rx="16" ry="9"/>
+                  </g>
+                  <circle r="8" fill="#c9962f"/>
+                </g>
+                <text class="lbl sm" x="72" y="336" text-anchor="middle">Pollen</text>
+              </g>
+
+              <!-- Tier -->
+              <g class="anim d2" transform="translate(72,96)">
+                <path d="M-25 16c0-17 11-28 25-28s25 11 25 28-11 21-25 21-25-4-25-21z" fill="none" stroke="#8d8577" stroke-width="2.5"/>
+                <path d="M-23-5l-7-21 19 9M23-5l7-21-19 9" fill="none" stroke="#8d8577" stroke-width="2.5" stroke-linejoin="round"/>
+                <circle cx="-9" cy="11" r="2.6" fill="#241f1a"/><circle cx="9" cy="11" r="2.6" fill="#241f1a"/>
+                <path d="M0 19v5M0 24l-7 4M0 24l7 4" stroke="#241f1a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                <text class="lbl sm" x="0" y="56" text-anchor="middle">Tierhaare</text>
+              </g>
+
+              <!-- Atemluft -->
+              <path class="anim d3 dash" d="M142 196h244" stroke="#2c6b7a" stroke-width="2" fill="none"/>
+              <path class="anim d3" d="M386 190l10 6-10 6" fill="none" stroke="#2c6b7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+              <text class="anim d3 lbl sm" x="262" y="184" text-anchor="middle">Atemluft</text>
+
+              <!-- fliegende Pollenkörner -->
+              <g class="anim d4">
+                <g class="fly" style="animation-delay:.55s"><g transform="translate(472,104)">
+                  <circle r="12" fill="none" stroke="#8a6210" stroke-width="2"/><circle r="12" fill="#c9962f" opacity=".45"/>
+                  <g stroke="#8a6210" stroke-width="2" stroke-linecap="round">
+                    <path d="M0-12v-7M0 12v7M-12 0h-7M12 0h7M-8-8l-5-5M8 8l5 5M8-8l5-5M-8 8l-5 5"/>
+                  </g>
+                </g></g>
+                <g class="fly" style="animation-delay:.85s"><g transform="translate(538,112)">
+                  <circle r="10" fill="none" stroke="#8a6210" stroke-width="2"/><circle r="10" fill="#c9962f" opacity=".45"/>
+                  <g stroke="#8a6210" stroke-width="1.8" stroke-linecap="round">
+                    <path d="M0-10v-6M0 10v6M-10 0h-6M10 0h6M-7-7l-4-4M7 7l4 4"/>
+                  </g>
+                </g></g>
+                <g class="fly" style="animation-delay:1.15s"><g transform="translate(604,102)">
+                  <circle r="8" fill="none" stroke="#8a6210" stroke-width="1.8"/><circle r="8" fill="#c9962f" opacity=".45"/>
+                  <g stroke="#8a6210" stroke-width="1.6" stroke-linecap="round">
+                    <path d="M0-8v-5M0 8v5M-8 0h-5M8 0h5"/>
+                  </g>
+                </g></g>
+              </g>
+
+              <!-- Körper -->
+              <g class="anim d5">
+                <rect x="418" y="36" width="246" height="318" fill="none" stroke="#8d8577" stroke-width="1.5"/>
+                <text class="lbl hd" x="541" y="66" text-anchor="middle">Körper</text>
+                <text class="lbl sm" x="541" y="86" text-anchor="middle">Nase · Bronchien · Lunge</text>
+                <path d="M430 136q19-15 38 0t38 0 38 0 38 0 32 0" fill="none" stroke="#5d7a3f" stroke-width="2.5"/>
+                <path d="M430 146q19-15 38 0t38 0 38 0 38 0 32 0" fill="none" stroke="#5d7a3f" stroke-width="1" opacity=".55"/>
+                <text class="lbl sm" x="541" y="172" text-anchor="middle">Schleimhaut</text>
+              </g>
+
+              <!-- Lupe: Antigene -->
+              <g class="anim d6" transform="translate(541,258)">
+                <circle r="56" fill="none" stroke="#8d8577" stroke-width="1" stroke-dasharray="4 5"/>
+                <circle r="26" fill="#c9962f" opacity=".3"/>
+                <circle r="26" fill="none" stroke="#8a6210" stroke-width="2.2"/>
+                <g stroke="#8a6210" stroke-width="2.4" stroke-linecap="round">
+                  <path d="M0-26v-11M0 26v11M-26 0h-11M26 0h11M-18-18l-8-8M18 18l8 8M18-18l8-8M-18 18l-8 8"/>
+                </g>
+                <g fill="#b0493b">
+                  <path d="M-7-33h14l-3 9h-8z"/><path d="M26-7v14l-9-3v-8z"/><path d="M-7 33h14l-3-9h-8z"/>
+                </g>
+                <text class="lbl sm" x="0" y="78" text-anchor="middle">Antigene auf der Oberfläche</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption><b>Abb. 1</b> — Pollen und Tierhaare tragen auf ihrer Oberfläche Antigene und gelangen mit der Atemluft an die Schleimhäute.</figcaption>
+        </figure>
+        <div>
+          <ol class="notes">
+            <li>Pollen und Tierhaare tragen auf ihrer Oberfläche <span class="t-pollen">Antigene</span> — körperfremde Erkennungsmerkmale.</li>
+            <li>Bei den <span class="t-anti">meisten Menschen</span> rufen diese Antigene keine Reaktion des Immunsystems hervor.</li>
+            <li>Bei einigen Menschen lösen sie dagegen eine <span class="t-hist">Überreaktion</span> des Immunsystems aus — eine <span class="t-hist">Allergie</span>.</li>
+            <li>Antigene, die eine Allergie auslösen, nennt man <span class="t-hist">Allergene</span>.</li>
+            <li>Warum einige Menschen eine Allergie entwickeln und andere nicht, ist zur Zeit noch <span class="t-mast">ungeklärt</span>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 03 Immunisierung ===================== -->
+    <section class="slide">
+      <div>
+        <div class="chapter"><span class="no">II</span><span class="label">Immunisierung — unbemerkt</span></div>
+        <h2>Plasmazellen bilden <em>spezifische Antikörper</em></h2>
+      </div>
+      <div class="layout">
+        <figure class="fig">
+          <div class="plate">
+            <svg viewBox="0 0 760 390" role="img" aria-label="Plasmazellen bilden Antikörper, die genau zu den Antigenen des Allergens passen">
+              <g class="anim d1" transform="translate(88,196)">
+                <g class="drift">
+                  <circle r="30" fill="#c9962f" opacity=".3"/>
+                  <circle r="30" fill="none" stroke="#8a6210" stroke-width="2.4"/>
+                  <g stroke="#8a6210" stroke-width="2.4" stroke-linecap="round">
+                    <path d="M0-30v-12M0 30v12M-30 0h-12M30 0h12M-21-21l-9-9M21 21l9 9M21-21l9-9M-21 21l-9 9"/>
+                  </g>
+                  <g fill="#b0493b"><path d="M-8-38h16l-4 10h-8z"/><path d="M30-8v16l-10-4v-8z"/></g>
+                </g>
+                <text class="lbl" x="0" y="78" text-anchor="middle">Allergen</text>
+                <text class="lbl sm" x="0" y="96" text-anchor="middle">mit Antigenen</text>
+              </g>
+
+              <path class="anim d2 dash" d="M150 196h112" stroke="#8d8577" stroke-width="2" fill="none"/>
+              <path class="anim d2" d="M262 190l9 6-9 6" fill="none" stroke="#8d8577" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+              <text class="anim d2 lbl sm" x="206" y="184" text-anchor="middle">Erstkontakt</text>
+
+              <!-- Plasmazelle -->
+              <g class="anim d3" transform="translate(360,196)">
+                <ellipse rx="76" ry="66" fill="#5d7a3f" opacity=".09"/>
+                <ellipse rx="76" ry="66" fill="none" stroke="#5d7a3f" stroke-width="2.4"/>
+                <ellipse cx="-16" cy="-6" rx="29" ry="26" fill="#5d7a3f" opacity=".22"/>
+                <ellipse cx="-16" cy="-6" rx="29" ry="26" fill="none" stroke="#5d7a3f" stroke-width="1.6"/>
+                <circle cx="-16" cy="-6" r="8" fill="#5d7a3f" opacity=".6"/>
+                <g stroke="#5d7a3f" stroke-width="1.6" opacity=".7" fill="none">
+                  <path d="M22-34q18 10 0 22"/><path d="M28-10q20 10 0 22"/><path d="M18 20q18 8 2 18"/>
+                </g>
+                <text class="lbl" x="0" y="92" text-anchor="middle">Plasmazelle</text>
+                <text class="lbl sm" x="0" y="110" text-anchor="middle">bildet Antikörper</text>
+              </g>
+
+              <path class="anim d4 dash" d="M456 196h94" stroke="#5d7a3f" stroke-width="2" fill="none"/>
+              <path class="anim d4" d="M550 190l9 6-9 6" fill="none" stroke="#5d7a3f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+
+              <!-- Antikörper -->
+              <g class="anim d5">
+                <g class="drop" style="animation-delay:.85s" transform="translate(606,88)">
+                  <path d="M0 28V2M0 2l-18-19M0 2l18-19" fill="none" stroke="#2c6b7a" stroke-width="5.5" stroke-linecap="round"/>
+                  <path d="M-18-17l-5-8M18-17l5-8" stroke="#b0493b" stroke-width="6" stroke-linecap="round"/>
+                </g>
+                <g class="drop" style="animation-delay:1.05s" transform="translate(678,196)">
+                  <path d="M0 28V2M0 2l-18-19M0 2l18-19" fill="none" stroke="#2c6b7a" stroke-width="5.5" stroke-linecap="round"/>
+                  <path d="M-18-17l-5-8M18-17l5-8" stroke="#b0493b" stroke-width="6" stroke-linecap="round"/>
+                </g>
+                <g class="drop" style="animation-delay:1.25s" transform="translate(598,300)">
+                  <path d="M0 28V2M0 2l-18-19M0 2l18-19" fill="none" stroke="#2c6b7a" stroke-width="5.5" stroke-linecap="round"/>
+                  <path d="M-18-17l-5-8M18-17l5-8" stroke="#b0493b" stroke-width="6" stroke-linecap="round"/>
+                </g>
+                <text class="anim d6 lbl" x="636" y="356" text-anchor="middle">spezifische Antikörper</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption><b>Abb. 2</b> — Beim Erstkontakt bilden Plasmazellen Antikörper, deren Bindungsstellen genau zu den Antigenen dieses Allergens passen.</figcaption>
+        </figure>
+        <div>
+          <ol class="notes">
+            <li>Eine Allergie beginnt meist <span class="t-anti">unbemerkt</span> mit der sogenannten <span class="sc t-anti">Immunisierung</span>.</li>
+            <li>Die Allergene gelangen <span class="t-pollen">erstmalig</span> mit ihren Antigenen in den Körper.</li>
+            <li>Daraufhin bilden <span class="t-plasma">Plasmazellen</span> Antikörper, die spezifisch gegen genau diese Antigene gerichtet sind.</li>
+            <li>Jeder Antikörper besitzt zwei <span class="t-hist">Bindungsstellen</span>, deren Form zum Antigen passt.</li>
+            <li>Beschwerden treten in dieser Phase noch <span class="t-anti">nicht</span> auf — der Körper legt lediglich die passenden Antikörper an.</li>
+          </ol>
+          <div class="legend">
+            <span><i style="background:#c9962f"></i>Allergen / Antigen</span>
+            <span><i style="background:#5d7a3f"></i>Plasmazelle</span>
+            <span><i style="background:#2c6b7a"></i>Antikörper</span>
+            <span><i style="background:#b0493b"></i>Bindungsstelle</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 04 Sensibilisierung ===================== -->
+    <section class="slide">
+      <div>
+        <div class="chapter"><span class="no">III</span><span class="label">Sensibilisierung</span></div>
+        <h2>Die Antikörper binden an die <em>Mastzellen</em></h2>
+      </div>
+      <div class="layout">
+        <figure class="fig">
+          <div class="plate">
+            <svg viewBox="0 0 760 390" role="img" aria-label="Antikörper binden an die Oberfläche einer Mastzelle und wirken dort wie Antennen">
+              <g class="anim d1">
+                <g transform="translate(74,104)" opacity=".45">
+                  <path d="M0 22V2M0 2l-14-15M0 2l14-15" fill="none" stroke="#2c6b7a" stroke-width="5.5" stroke-linecap="round"/>
+                </g>
+                <g transform="translate(88,292)" opacity=".45">
+                  <path d="M0 22V2M0 2l-14-15M0 2l14-15" fill="none" stroke="#2c6b7a" stroke-width="5.5" stroke-linecap="round"/>
+                </g>
+                <text class="lbl sm" x="80" y="350" text-anchor="middle">freie Antikörper</text>
+              </g>
+              <path class="anim d2 dash" d="M134 196h74" stroke="#8d8577" stroke-width="2" fill="none"/>
+
+              <g transform="translate(424,196)">
+                <circle class="anim d2" r="114" fill="#7a4a6b" fill-opacity=".09"/>
+                <circle class="anim d2" r="114" fill="none" stroke="#7a4a6b" stroke-width="2.4"/>
+                <circle class="anim d2" cx="-30" cy="-8" r="33" fill="#7a4a6b" fill-opacity=".2"/>
+                <circle class="anim d2" cx="-30" cy="-8" r="33" fill="none" stroke="#7a4a6b" stroke-width="1.6"/>
+                <text class="anim d2 lbl sm" x="-30" y="-4" text-anchor="middle">Zellkern</text>
+
+                <g class="anim d3">
+                  <g fill="#b0493b" fill-opacity=".14" stroke="#b0493b" stroke-width="1.6">
+                    <circle cx="34" cy="-52" r="19"/><circle cx="66" cy="-6" r="16"/>
+                    <circle cx="26" cy="22" r="21"/><circle cx="58" cy="54" r="15"/>
+                    <circle cx="-14" cy="62" r="18"/><circle cx="-60" cy="44" r="14"/>
+                    <circle cx="-4" cy="-62" r="15"/>
+                  </g>
+                  <g fill="#b0493b">
+                    <circle cx="30" cy="-56" r="3.2"/><circle cx="39" cy="-47" r="3.2"/><circle cx="31" cy="-45" r="2.8"/>
+                    <circle cx="63" cy="-9" r="3"/><circle cx="70" cy="-2" r="2.8"/>
+                    <circle cx="21" cy="17" r="3.2"/><circle cx="32" cy="26" r="3.2"/><circle cx="22" cy="29" r="2.8"/>
+                    <circle cx="55" cy="50" r="2.8"/><circle cx="62" cy="58" r="2.8"/>
+                    <circle cx="-18" cy="57" r="3"/><circle cx="-10" cy="66" r="3"/>
+                    <circle cx="-62" cy="41" r="2.6"/><circle cx="-56" cy="48" r="2.6"/>
+                    <circle cx="-7" cy="-65" r="2.8"/><circle cx="0" cy="-58" r="2.8"/>
+                  </g>
+                </g>
+
+                <g class="anim d4">
+                  <g class="dock" style="--fx:-130px;--fy:-120px;animation-delay:.5s" transform="translate(0,-114)">
+                    <path d="M0 0v-12M0-12l-13-13M0-12l13-13" fill="none" stroke="#2c6b7a" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M-13-25l-5-5M13-25l5-5" stroke="#b0493b" stroke-width="5" stroke-linecap="round"/>
+                  </g>
+                  <g class="dock" style="--fx:130px;--fy:-110px;animation-delay:.68s" transform="translate(81,-81) rotate(45)">
+                    <path d="M0 0v-12M0-12l-13-13M0-12l13-13" fill="none" stroke="#2c6b7a" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M-13-25l-5-5M13-25l5-5" stroke="#b0493b" stroke-width="5" stroke-linecap="round"/>
+                  </g>
+                  <g class="dock" style="--fx:160px;--fy:0px;animation-delay:.86s" transform="translate(114,0) rotate(90)">
+                    <path d="M0 0v-12M0-12l-13-13M0-12l13-13" fill="none" stroke="#2c6b7a" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M-13-25l-5-5M13-25l5-5" stroke="#b0493b" stroke-width="5" stroke-linecap="round"/>
+                  </g>
+                  <g class="dock" style="--fx:120px;--fy:120px;animation-delay:1.04s" transform="translate(81,81) rotate(135)">
+                    <path d="M0 0v-12M0-12l-13-13M0-12l13-13" fill="none" stroke="#2c6b7a" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M-13-25l-5-5M13-25l5-5" stroke="#b0493b" stroke-width="5" stroke-linecap="round"/>
+                  </g>
+                  <g class="dock" style="--fx:-130px;--fy:130px;animation-delay:1.22s" transform="translate(-81,81) rotate(225)">
+                    <path d="M0 0v-12M0-12l-13-13M0-12l13-13" fill="none" stroke="#2c6b7a" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M-13-25l-5-5M13-25l5-5" stroke="#b0493b" stroke-width="5" stroke-linecap="round"/>
+                  </g>
+                  <g class="dock" style="--fx:-160px;--fy:-20px;animation-delay:1.4s" transform="translate(-114,0) rotate(270)">
+                    <path d="M0 0v-12M0-12l-13-13M0-12l13-13" fill="none" stroke="#2c6b7a" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M-13-25l-5-5M13-25l5-5" stroke="#b0493b" stroke-width="5" stroke-linecap="round"/>
+                  </g>
+                </g>
+                <text class="anim d5 lbl hd" x="0" y="166" text-anchor="middle">sensibilisierte Mastzelle</text>
+              </g>
+
+              <g class="anim d6">
+                <path d="M492 112h126" stroke="#8d8577" stroke-width="1"/>
+                <circle cx="492" cy="112" r="2.5" fill="#8d8577"/>
+                <text class="lbl sm" x="624" y="108">Granula mit Histamin</text>
+                <path d="M538 266h80" stroke="#8d8577" stroke-width="1"/>
+                <circle cx="538" cy="266" r="2.5" fill="#8d8577"/>
+                <text class="lbl sm" x="624" y="262">gebundener Antikörper</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption><b>Abb. 3</b> — Die Antikörper setzen sich auf die Oberfläche der Mastzellen und wirken dort gewissermaßen wie Antennen.</figcaption>
+        </figure>
+        <div>
+          <ol class="notes">
+            <li>Bei der anschließenden <span class="sc t-mast">Sensibilisierung</span> binden die Antikörper auf der Oberfläche von <span class="t-mast">Mastzellen</span>.</li>
+            <li>Mastzellen sind in den Geweben des Körpers verteilt — auch in den Schleimhäuten von <span class="t-anti">Nase, Bronchien und Lunge</span>.</li>
+            <li>Sie enthalten den Botenstoff <span class="t-hist">Histamin</span> in zahlreichen Bläschen, den <span class="t-hist">Granula</span>.</li>
+            <li>Durch die gebundenen Antikörper besitzen die Mastzellen nun gewissermaßen <span class="t-anti">Antennen</span> auf ihrer Oberfläche.</li>
+            <li>Die Mastzelle ist damit <span class="t-pollen">sensibilisiert</span> — noch immer ohne spürbare Beschwerden.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 05 Schlüssel-Schloss ===================== -->
+    <section class="slide">
+      <div>
+        <div class="chapter"><span class="no">IV</span><span class="label">Erneuter Kontakt</span></div>
+        <h2>Bindung nach dem <em>Schlüssel-Schloss-Prinzip</em></h2>
+      </div>
+      <div class="layout">
+        <figure class="fig">
+          <div class="plate">
+            <svg viewBox="0 0 760 390" role="img" aria-label="Das Antigen passt wie ein Schlüssel in zwei Antikörper und verknüpft sie miteinander">
+              <!-- Vergleichskasten -->
+              <g class="anim d1">
+                <rect x="24" y="26" width="214" height="112" fill="none" stroke="#cfc7b7" stroke-width="1"/>
+                <text class="lbl sm" x="131" y="48" text-anchor="middle">Vergleich</text>
+                <g transform="translate(74,92)">
+                  <circle r="12" fill="none" stroke="#c9962f" stroke-width="3"/>
+                  <path d="M12 0h44" stroke="#c9962f" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M44 0v11M53 0v15" stroke="#c9962f" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+                <g transform="translate(186,84)">
+                  <rect x="-15" y="-3" width="30" height="28" fill="none" stroke="#2c6b7a" stroke-width="3"/>
+                  <path d="M-8-3v-8a8 8 0 0 1 16 0v8" fill="none" stroke="#2c6b7a" stroke-width="3"/>
+                  <circle cy="10" r="3" fill="#2c6b7a"/>
+                </g>
+                <text class="lbl sm" x="131" y="130" text-anchor="middle">passgenau wie Schlüssel und Schloss</text>
+              </g>
+
+              <!-- Allergen -->
+              <g class="anim d2">
+                <g class="drop" style="animation-delay:1s" transform="translate(452,226)">
+                  <circle r="44" fill="#c9962f" opacity=".3"/>
+                  <circle r="44" fill="none" stroke="#8a6210" stroke-width="2.4"/>
+                  <g stroke="#8a6210" stroke-width="2.6" stroke-linecap="round">
+                    <path d="M0-44v-15M-31-31l-11-11M31-31l11-11M-44 0h-15M44 0h15"/>
+                  </g>
+                  <text class="lbl" y="5" text-anchor="middle">Allergen</text>
+                  <path d="M-30 30l-11 21h19l8-13z" fill="#b0493b"/>
+                  <path d="M30 30l11 21h-19l-8-13z" fill="#b0493b"/>
+                </g>
+              </g>
+
+              <!-- zwei Antikörper -->
+              <g class="anim d3" transform="translate(452,292)">
+                <g transform="translate(-60,0)">
+                  <path d="M0 46V14M0 14l-21-23M0 14l21-23" fill="none" stroke="#2c6b7a" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M-21-9l-8 10M21-9l8 10" stroke="#b0493b" stroke-width="7" stroke-linecap="round"/>
+                </g>
+                <g transform="translate(60,0)">
+                  <path d="M0 46V14M0 14l-21-23M0 14l21-23" fill="none" stroke="#2c6b7a" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M-21-9l-8 10M21-9l8 10" stroke="#b0493b" stroke-width="7" stroke-linecap="round"/>
+                </g>
+                <path d="M-196 46q98-24 196 0t196 0" fill="none" stroke="#7a4a6b" stroke-width="4"/>
+                <path d="M-196 57q98-24 196 0t196 0" fill="none" stroke="#7a4a6b" stroke-width="1.2" opacity=".5"/>
+                <text class="lbl sm" x="0" y="84" text-anchor="middle">Oberfläche der sensibilisierten Mastzelle</text>
+              </g>
+
+              <g class="anim d6">
+                <path class="dash" d="M516 282h92" fill="none" stroke="#5d7a3f" stroke-width="2"/>
+                <text class="lbl sm" x="614" y="272" style="fill:#5d7a3f">zwei Antikörper</text>
+                <text class="lbl sm" x="614" y="288" style="fill:#5d7a3f">verknüpft</text>
+              </g>
+
+              <g class="anim d5">
+                <text class="lbl sm" x="131" y="196">Nur dieses eine Antigen passt</text>
+                <text class="lbl sm" x="131" y="216">in diese Antikörper. Ein Pollen-</text>
+                <text class="lbl sm" x="131" y="236">allergiker reagiert deshalb nicht</text>
+                <text class="lbl sm" x="131" y="256">zwangsläufig auch auf Tierhaare.</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption><b>Abb. 4</b> — Die Antigene des Allergens verknüpfen jeweils zwei spezifische Antikörper auf der Oberfläche der Mastzelle.</figcaption>
+        </figure>
+        <div>
+          <ol class="notes">
+            <li>Kommt es zu einem <span class="t-pollen">erneuten Kontakt</span> mit den Allergenen, treffen diese auf die sensibilisierten Mastzellen.</li>
+            <li>Antigen und Antikörper passen nach dem <span class="sc t-anti">Schlüssel-Schloss-Prinzip</span> genau zueinander.</li>
+            <li>Die Antigene verknüpfen dabei jeweils <span class="t-hist">zwei spezifische Antikörper</span> auf der Mastzellenoberfläche.</li>
+            <li>Diese Verknüpfung ist das <span class="t-mast">Signal</span>, das die Reaktion der Mastzelle auslöst.</li>
+            <li>Passt ein Antigen nicht in die Bindungsstellen, bleibt die Reaktion aus: Die Bindung ist <span class="t-anti">hochspezifisch</span>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 06 Degranulation ===================== -->
+    <section class="slide">
+      <div>
+        <div class="chapter"><span class="no">V</span><span class="label">Ausschüttung</span></div>
+        <h2>Die Granula platzen auf — <em>Histamin wird frei</em></h2>
+      </div>
+      <div class="layout">
+        <figure class="fig">
+          <div class="plate">
+            <svg viewBox="0 0 760 390" role="img" aria-label="Die Granula der Mastzelle platzen auf und setzen Histamin frei">
+              <g transform="translate(286,196)">
+                <circle class="anim d1" r="114" fill="#7a4a6b" fill-opacity=".09"/>
+                <circle class="anim d1" r="114" fill="none" stroke="#7a4a6b" stroke-width="2.4" stroke-dasharray="5 6"/>
+                <circle class="anim d1" cx="-34" cy="-6" r="31" fill="#7a4a6b" fill-opacity=".2"/>
+                <circle class="anim d1" cx="-34" cy="-6" r="31" fill="none" stroke="#7a4a6b" stroke-width="1.6"/>
+
+                <g class="anim d2">
+                  <g fill="none" stroke="#b0493b" stroke-width="1.6" stroke-dasharray="4 5" opacity=".8">
+                    <circle cx="34" cy="-52" r="19"/><circle cx="26" cy="22" r="21"/>
+                    <circle cx="-14" cy="62" r="18"/><circle cx="58" cy="40" r="15"/>
+                  </g>
+                </g>
+
+                <g class="anim d2" transform="translate(0,-114)">
+                  <g transform="translate(-33,0)">
+                    <path d="M0 0v-11M0-11l-12-12M0-11l12-12" fill="none" stroke="#2c6b7a" stroke-width="5.5" stroke-linecap="round"/>
+                  </g>
+                  <g transform="translate(33,0)">
+                    <path d="M0 0v-11M0-11l-12-12M0-11l12-12" fill="none" stroke="#2c6b7a" stroke-width="5.5" stroke-linecap="round"/>
+                  </g>
+                  <g transform="translate(0,-44)">
+                    <circle r="21" fill="#c9962f" opacity=".3"/>
+                    <circle r="21" fill="none" stroke="#8a6210" stroke-width="2.2"/>
+                    <g stroke="#8a6210" stroke-width="2.2" stroke-linecap="round">
+                      <path d="M0-21v-9M-15-15l-7-7M15-15l7-7M-21 0h-9M21 0h9"/>
+                    </g>
+                    <path d="M-13 15l-6 11h11l4-7z" fill="#b0493b"/>
+                    <path d="M13 15l6 11h-11l-4-7z" fill="#b0493b"/>
+                  </g>
+                </g>
+
+                <g class="anim d3" fill="#b0493b">
+                  <circle class="burst" style="--bx:168px;--by:-112px;animation-delay:.7s"  cx="34" cy="-52" r="5.5"/>
+                  <circle class="burst" style="--bx:212px;--by:-54px;animation-delay:.8s"   cx="34" cy="-52" r="4.5"/>
+                  <circle class="burst" style="--bx:236px;--by:12px;animation-delay:.9s"    cx="26" cy="22"  r="6"/>
+                  <circle class="burst" style="--bx:196px;--by:82px;animation-delay:1s"     cx="26" cy="22"  r="5"/>
+                  <circle class="burst" style="--bx:134px;--by:142px;animation-delay:1.1s"  cx="-14" cy="62" r="5.5"/>
+                  <circle class="burst" style="--bx:258px;--by:-12px;animation-delay:1.2s"  cx="58" cy="40"  r="4.5"/>
+                  <circle class="burst" style="--bx:48px;--by:168px;animation-delay:1.3s"   cx="-14" cy="62" r="4.5"/>
+                  <circle class="burst" style="--bx:152px;--by:-168px;animation-delay:1.4s" cx="34" cy="-52" r="4"/>
+                  <circle class="burst" style="--bx:276px;--by:58px;animation-delay:1.5s"   cx="26" cy="22"  r="4"/>
+                </g>
+                <text class="anim d4 lbl hd" x="0" y="162" text-anchor="middle">Mastzelle · Degranulation</text>
+              </g>
+
+              <g class="anim d5">
+                <rect x="566" y="112" width="172" height="152" fill="none" stroke="#b0493b" stroke-width="1.5"/>
+                <text class="lbl hd" x="652" y="146" text-anchor="middle" style="fill:#b0493b">Histamin</text>
+                <text class="lbl sm" x="652" y="168" text-anchor="middle">Botenstoff aus den Granula</text>
+                <g fill="#b0493b">
+                  <circle cx="612" cy="208" r="6"/><circle cx="640" cy="224" r="5"/>
+                  <circle cx="670" cy="204" r="6.5"/><circle cx="696" cy="226" r="4.5"/>
+                  <circle cx="628" cy="246" r="4.5"/><circle cx="674" cy="244" r="5"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <figcaption><b>Abb. 5</b> — Durch die Verknüpfung der Antikörper platzen die Granula auf; der Botenstoff Histamin wird frei.</figcaption>
+        </figure>
+        <div>
+          <ol class="notes">
+            <li>Durch die Verknüpfung der Antikörper <span class="t-hist">platzen die Granula</span> der Mastzellen auf.</li>
+            <li>Der Botenstoff <span class="t-hist">Histamin</span> wird dadurch in das umliegende Gewebe freigesetzt.</li>
+            <li>Da Mastzellen überall in den Geweben sitzen, geschieht dies <span class="t-mast">genau dort</span>, wo das Allergen eindringt.</li>
+            <li>Erst von hier an entstehen die <span class="t-anti">spürbaren Beschwerden</span> — meist innerhalb weniger Minuten.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 07 Wirkung des Histamins ===================== -->
+    <section class="slide">
+      <div>
+        <div class="chapter"><span class="no">VI</span><span class="label">Wirkung des Histamins</span></div>
+        <h2>Histamin wirkt auf <em>Gefäße, Muskeln und Schleimhaut</em></h2>
+      </div>
+      <div class="layout single" style="align-content:start;gap:22px">
+        <div class="triptych">
+          <figure class="fig">
+            <div class="plate">
+              <svg viewBox="0 0 240 150" style="max-height:23dvh">
+                <g class="anim d1">
+                  <rect class="widen" x="12" y="56" width="216" height="38" rx="19" fill="#2c6b7a" fill-opacity=".1" stroke="#2c6b7a" stroke-width="2"/>
+                  <g fill="#b0493b">
+                    <circle cx="62" cy="75" r="6"/><circle cx="112" cy="70" r="5"/><circle cx="162" cy="80" r="6"/>
+                  </g>
+                  <g class="dash" stroke="#2c6b7a" stroke-width="1.8" stroke-linecap="round" fill="none">
+                    <path d="M82 56v-20M142 56v-20M190 94v20M92 94v20"/>
+                  </g>
+                  <g stroke="#2c6b7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                    <path d="M78 41l4-5 4 5M138 41l4-5 4 5M186 109l4 5 4-5M88 109l4 5 4-5"/>
+                  </g>
+                  <text class="lbl sm" x="120" y="22" text-anchor="middle">erweitert und durchlässiger</text>
+                </g>
+              </svg>
+            </div>
+            <h3>Blutgefäße</h3>
+            <p>Histamin <span class="t-anti">erweitert</span> kleine Blutgefäße und macht sie <span class="t-anti">durchlässiger</span>.</p>
+          </figure>
+
+          <figure class="fig">
+            <div class="plate">
+              <svg viewBox="0 0 240 150" style="max-height:23dvh">
+                <g class="anim d2">
+                  <rect class="squeeze" x="12" y="58" width="216" height="34" rx="17" fill="#7a4a6b" fill-opacity=".1" stroke="#7a4a6b" stroke-width="2"/>
+                  <g stroke="#7a4a6b" stroke-width="2.6" stroke-linecap="round">
+                    <path d="M56 46v-14M106 46v-14M156 46v-14M82 104v14M132 104v14M182 104v14"/>
+                  </g>
+                  <text class="lbl sm" x="120" y="22" text-anchor="middle">Muskelzellen ziehen sich zusammen</text>
+                </g>
+              </svg>
+            </div>
+            <h3>Atemwege</h3>
+            <p>Die Muskelzellen um die feinen Verzweigungen der Lunge ziehen sich <span class="t-mast">krampfartig zusammen</span>.</p>
+          </figure>
+
+          <figure class="fig">
+            <div class="plate">
+              <svg viewBox="0 0 240 150" style="max-height:23dvh">
+                <g class="anim d3">
+                  <path d="M12 58q24-18 48 0t48 0 48 0 48 0 24 0" fill="none" stroke="#5d7a3f" stroke-width="2.5"/>
+                  <g fill="#5d7a3f" fill-opacity=".35" stroke="#5d7a3f" stroke-width="1.4">
+                    <circle class="pulse" cx="52" cy="86" r="9"/>
+                    <circle class="pulse" style="animation-delay:.3s" cx="102" cy="98" r="12"/>
+                    <circle class="pulse" style="animation-delay:.6s" cx="156" cy="88" r="10"/>
+                    <circle class="pulse" style="animation-delay:.9s" cx="200" cy="100" r="8"/>
+                  </g>
+                  <text class="lbl sm" x="120" y="138" text-anchor="middle">vermehrte Schleimabsonderung</text>
+                </g>
+              </svg>
+            </div>
+            <h3>Schleimhaut</h3>
+            <p>Histamin regt die Schleimhautzellen zur <span class="t-plasma">Schleimabsonderung</span> an.</p>
+          </figure>
+        </div>
+        <figcaption style="border-left:2px solid var(--rule)"><b>Abb. 6</b> — Die drei Wirkungen des Histamins im Gewebe. Zusammen ergeben sie das typische Beschwerdebild einer Allergie.</figcaption>
+      </div>
+    </section>
+
+    <!-- ===================== 08 Symptome ===================== -->
+    <section class="slide">
+      <div>
+        <div class="chapter"><span class="no">VII</span><span class="label">Ergebnis</span></div>
+        <h2>Die typischen <em>Symptome einer Allergie</em></h2>
+      </div>
+      <div class="layout">
+        <figure class="fig">
+          <div class="plate">
+            <svg viewBox="0 0 760 380" role="img" aria-label="Typische Symptome: gerötete Augen, laufende Nase und Atemschwierigkeiten">
+              <g class="anim d1" transform="translate(228,180)">
+                <path d="M0-118c60 0 101 43 101 106 0 55-33 101-101 101S-101 43-101-12-60-118 0-118z"
+                      fill="none" stroke="#8d8577" stroke-width="2"/>
+                <g class="anim d3">
+                  <ellipse class="pulse" cx="-40" cy="-24" rx="25" ry="14" fill="#b0493b" fill-opacity=".25" stroke="#b0493b" stroke-width="2"/>
+                  <ellipse class="pulse" style="animation-delay:.5s" cx="40" cy="-24" rx="25" ry="14" fill="#b0493b" fill-opacity=".25" stroke="#b0493b" stroke-width="2"/>
+                  <circle cx="-40" cy="-24" r="6" fill="#241f1a"/><circle cx="40" cy="-24" r="6" fill="#241f1a"/>
+                  <path class="pulse" d="M-52-6q-5 14 0 18t5-18z" fill="#2c6b7a" opacity=".75"/>
+                </g>
+                <g class="anim d4">
+                  <path d="M0-16v34h-13" fill="none" stroke="#8d8577" stroke-width="2" stroke-linecap="round"/>
+                  <circle class="pulse" cx="-5" cy="34" r="4" fill="#5d7a3f" opacity=".8"/>
+                  <circle class="pulse" style="animation-delay:.5s" cx="-5" cy="48" r="3" fill="#5d7a3f" opacity=".8"/>
+                </g>
+                <path class="anim d5" d="M-24 64q24 14 48 0" fill="none" stroke="#8d8577" stroke-width="2" stroke-linecap="round"/>
+              </g>
+
+              <g class="anim d6" transform="translate(586,196)">
+                <path d="M-7-94v54" stroke="#7a4a6b" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <path d="M-7-42c-10 16-29 14-43 29-21 21-23 64-6 80 17 15 39 4 43-20z" fill="#7a4a6b" fill-opacity=".1" stroke="#7a4a6b" stroke-width="2.2"/>
+                <path d="M-7-42c10 16 29 14 43 29 21 21 23 64 6 80-17 15-39 4-43-20z" fill="#7a4a6b" fill-opacity=".1" stroke="#7a4a6b" stroke-width="2.2"/>
+                <g class="dash" stroke="#b0493b" stroke-width="2.4" stroke-linecap="round" fill="none">
+                  <path d="M-25-14l-15 17M-29 15l-13 13M13-14l15 17M17 15l13 13"/>
+                </g>
+                <text class="lbl" x="0" y="108" text-anchor="middle">Atemschwierigkeiten</text>
+                <text class="lbl sm" x="0" y="126" text-anchor="middle">verengte Bronchien</text>
+              </g>
+
+              <g class="anim d7">
+                <path d="M340 152h46" stroke="#8d8577" stroke-width="1"/>
+                <circle cx="340" cy="152" r="2.5" fill="#8d8577"/>
+                <text class="lbl" x="390" y="148">gerötete, tränende Augen</text>
+                <path d="M316 232h70" stroke="#8d8577" stroke-width="1"/>
+                <circle cx="316" cy="232" r="2.5" fill="#8d8577"/>
+                <text class="lbl" x="390" y="236">laufende Nase, Niesreiz</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption><b>Abb. 7</b> — Die Reaktionen auf das Histamin zeigen sich in den typischen Symptomen einer Allergie.</figcaption>
+        </figure>
+        <div>
+          <ol class="notes">
+            <li>Erweiterte, durchlässigere Gefäße führen zu <span class="t-hist">geröteten, tränenden Augen</span> und zu Schwellungen.</li>
+            <li>Die vermehrte Schleimabsonderung zeigt sich als <span class="t-plasma">laufende Nase</span> und Niesreiz.</li>
+            <li>Das krampfartige Zusammenziehen der Muskelzellen führt zu <span class="t-mast">Atemschwierigkeiten</span>.</li>
+            <li>Die Beschwerden sind keine Abwehr einer echten Gefahr, sondern eine <span class="t-pollen">Überreaktion</span> auf einen harmlosen Stoff.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 09 Überblick ===================== -->
+    <section class="slide">
+      <div>
+        <div class="chapter"><span class="no">VIII</span><span class="label">Zusammenfassung</span></div>
+        <h2>Der Ablauf <em>auf einen Blick</em></h2>
+      </div>
+      <div class="layout single" style="align-content:start;gap:22px">
+        <div class="chain">
+          <div class="cell">
+            <div class="n">Schritt 1</div>
+            <h3>Erstkontakt</h3>
+            <p>Pollen oder Tierhaare gelangen mit ihren Antigenen erstmalig in den Körper.</p>
+          </div>
+          <div class="cell">
+            <div class="n">Schritt 2</div>
+            <h3>Immunisierung</h3>
+            <p>Plasmazellen bilden spezifische Antikörper gegen genau diese Antigene.</p>
+          </div>
+          <div class="cell">
+            <div class="n">Schritt 3</div>
+            <h3>Sensibilisierung</h3>
+            <p>Die Antikörper binden auf der Oberfläche von Mastzellen und wirken wie Antennen.</p>
+          </div>
+          <div class="cell">
+            <div class="n">Schritt 4</div>
+            <h3>Schlüssel-Schloss</h3>
+            <p>Beim erneuten Kontakt verknüpft ein Antigen zwei Antikörper, die Granula platzen auf.</p>
+          </div>
+          <div class="cell">
+            <div class="n">Schritt 5</div>
+            <h3>Histamin</h3>
+            <p>Histamin weitet die Gefäße, verengt die Atemwege und steigert die Schleimbildung.</p>
+          </div>
+        </div>
+
+        <figure class="fig">
+          <div class="plate">
+            <svg viewBox="0 0 920 128" style="max-height:18dvh">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0 0l10 5-10 5z" fill="#8d8577"/>
+                </marker>
+              </defs>
+              <line class="anim d1 grow" x1="40" y1="62" x2="880" y2="62" stroke="#8d8577" stroke-width="1.5" marker-end="url(#arrow)"/>
+              <g class="anim d2">
+                <circle cx="62" cy="62" r="7" fill="#c9962f"/>
+                <text class="lbl sm" x="62" y="94" text-anchor="middle">Antigen</text>
+                <text class="lbl sm" x="62" y="38" text-anchor="middle">unbemerkt</text>
+
+                <circle cx="268" cy="62" r="7" fill="#5d7a3f"/>
+                <text class="lbl sm" x="268" y="94" text-anchor="middle">Plasmazelle</text>
+
+                <circle cx="472" cy="62" r="7" fill="#2c6b7a"/>
+                <text class="lbl sm" x="472" y="94" text-anchor="middle">Antikörper</text>
+                <text class="lbl sm" x="472" y="38" text-anchor="middle">Sensibilisierung</text>
+
+                <circle cx="672" cy="62" r="7" fill="#7a4a6b"/>
+                <text class="lbl sm" x="672" y="94" text-anchor="middle">Mastzelle</text>
+
+                <circle cx="852" cy="62" r="7" fill="#b0493b"/>
+                <text class="lbl sm" x="852" y="94" text-anchor="middle">Histamin</text>
+                <text class="lbl sm" x="852" y="38" text-anchor="middle">Symptome</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption><b>Abb. 8</b> — Vom Antigen bis zum Histamin: Immunisierung und Sensibilisierung verlaufen unbemerkt, erst der erneute Kontakt führt zu Beschwerden.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="footline">
+    <button class="step" id="prev">&#8592; Zurück</button>
+    <button class="step lead" id="next">Weiter &#8594;</button>
+    <span class="keys"><kbd>&#8592;</kbd> <kbd>&#8594;</kbd> blättern &nbsp;·&nbsp; <kbd>F</kbd> Vollbild</span>
+  </nav>
+</div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var ticksBox = document.getElementById('ticks');
+  var cnum = document.getElementById('cnum');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var i = 0;
+
+  slides.forEach(function(s, n){
+    var t = document.createElement('button');
+    t.className = 'tick';
+    t.type = 'button';
+    t.setAttribute('aria-label', 'Abschnitt ' + (n + 1));
+    t.addEventListener('click', function(){ go(n); });
+    ticksBox.appendChild(t);
+  });
+  var ticks = Array.prototype.slice.call(ticksBox.children);
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+  function render(){
+    slides.forEach(function(s, n){ s.classList.toggle('active', n === i); });
+    ticks.forEach(function(t, n){
+      t.classList.toggle('on', n === i);
+      t.classList.toggle('done', n < i);
+    });
+    cnum.textContent = pad(i + 1);
+    prev.disabled = (i === 0);
+    next.disabled = (i === slides.length - 1);
+    if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
+  }
+
+  function go(n){
+    if (n < 0 || n > slides.length - 1 || n === i) return;
+    // Klasse kurz entfernen, damit die Animationen neu starten
+    slides[n].classList.remove('active');
+    void slides[n].offsetWidth;
+    i = n;
+    slides[i].scrollTop = 0;
+    render();
+  }
+
+  next.addEventListener('click', function(){ go(i + 1); });
+  prev.addEventListener('click', function(){ go(i - 1); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter'){ e.preventDefault(); go(i + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace'){ e.preventDefault(); go(i - 1); }
+    else if (e.key === 'Home'){ go(0); }
+    else if (e.key === 'End'){ go(slides.length - 1); }
+    else if (e.key === 'f' || e.key === 'F'){
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen();
+    }
+  });
+
+  document.getElementById('deck').addEventListener('click', function(e){
+    if (e.target.closest('button, a')) return;
+    go(i + 1);
+  });
+
+  var x0 = null, y0 = null;
+  document.addEventListener('touchstart', function(e){
+    x0 = e.changedTouches[0].clientX; y0 = e.changedTouches[0].clientY;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    var dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? i + 1 : i - 1);
+    x0 = null;
+  }, {passive:true});
+
+  var start = parseInt((location.hash || '').replace('#', ''), 10);
+  if (start >= 1 && start <= slides.length) i = start - 1;
+  render();
+})();
+</script>
+</body>
+</html>
